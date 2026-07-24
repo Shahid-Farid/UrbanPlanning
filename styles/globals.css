@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    font-family: "Inter", system-ui, sans-serif;
+    @apply text-slate-700 bg-white;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Manrope", system-ui, sans-serif;
+  }
+  *:focus-visible {
+    outline: 2px solid #1a9e6b;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #f1f5f9; }
+  ::-webkit-scrollbar-thumb { background: #1D4264; border-radius: 9999px; }
+}
+
+@layer components {
+  .section-padding { @apply py-20 md:py-28 lg:py-36; }
+  .container-xl { @apply max-w-7xl mx-auto px-5 sm:px-8 lg:px-12; }
+
+  .eyebrow {
+    @apply text-xs font-semibold tracking-[0.18em] uppercase text-emerald-600;
+    font-family: "Inter", system-ui, sans-serif;
+  }
+  .section-heading {
+    @apply text-3xl sm:text-4xl lg:text-5xl font-bold text-navy-900 leading-tight;
+    font-family: "Manrope", system-ui, sans-serif;
+  }
+  .section-subheading {
+    @apply text-lg text-slate-500 leading-relaxed max-w-2xl;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2.5 bg-navy-900 text-white font-semibold text-sm
+           px-7 py-3.5 rounded-sm tracking-wide
+           hover:bg-navy-800 transition-all duration-200;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-2.5 bg-transparent text-navy-900 font-semibold text-sm
+           px-7 py-3.5 rounded-sm tracking-wide border border-navy-900
+           hover:bg-navy-900 hover:text-white transition-all duration-200;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 text-emerald-600 font-semibold text-sm
+           tracking-wide hover:gap-3 transition-all duration-200;
+  }
+  .divider-emerald { @apply w-12 h-0.5 bg-emerald-500; }
+}
+
+@layer utilities {
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
